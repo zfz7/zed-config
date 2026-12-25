@@ -3,7 +3,6 @@
     "bindings": {
       "cmd-{": "pane::ActivatePreviousItem",
       "cmd-}": "pane::ActivateNextItem",
-      "cmd-0": "git_panel::ToggleFocus", // overrides `cmd-0` zoom reset
       "shift-escape": null, // Unmap workspace::zoom
       "cmd-~": "git::Branch",
       "ctrl-f2": "debugger::Stop",
@@ -81,6 +80,12 @@
     },
   },
   {
+    "context": "Pane || (Pane > Editor) || ProjectSearchBar || (ProjectSearchBar > Editor)",
+    "bindings": {
+      "ctrl-w": ["pane::CloseActiveItem", { "close_pinned": false }],
+    },
+  },
+  {
     "context": "BufferSearchBar",
     "bindings": {
       "shift-enter": "search::SelectPreviousMatch",
@@ -102,7 +107,11 @@
   {
     "context": "Workspace",
     "bindings": {
+      "alt-`": "multi_workspace::ToggleWorkspaceSidebar",
+      "alt-~": "multi_workspace::ToggleWorkspaceSidebar",
+      "cmd-`": "multi_workspace::ToggleWorkspaceSidebar",
       "cmd-shift-f12": "workspace::ToggleAllDocks",
+      "cmd-shift-f": "pane::DeploySearch",
       "cmd-shift-r": ["pane::DeploySearch", { "replace_enabled": true }],
       "ctrl-alt-r": "task::Spawn",
       "shift-f10": "task::Spawn",
@@ -116,7 +125,13 @@
       "shift shift": "command_palette::Toggle",
       "cmd-alt-o": "project_symbols::Toggle", // JetBrains: Go to Symbol
       "cmd-o": "project_symbols::Toggle", // JetBrains: Go to Class
+      "alt-0": "git_panel::ToggleFocus",
+      "cmd-0": "git_panel::ToggleFocus",
+      "alt-1": "project_panel::ToggleFocus",
       "cmd-1": "project_panel::ToggleFocus",
+      "alt-2": "terminal_panel::ToggleFocus",
+      "cmd-2": "terminal_panel::ToggleFocus",
+      "alt-3": "workspace::ToggleRightDock",
       "cmd-3": "workspace::ToggleRightDock",
       "cmd-5": "debug_panel::ToggleFocus",
       "cmd-6": "diagnostics::Deploy",
@@ -126,8 +141,11 @@
   {
     "context": "Pane", // this is to override the default Pane mappings to switch tabs
     "bindings": {
+      "alt-1": "project_panel::ToggleFocus",
       "cmd-1": "project_panel::ToggleFocus",
-      "cmd-2": null, // Bookmarks (left dock)
+      "alt-2": "terminal_panel::ToggleFocus",
+      "cmd-2": "terminal_panel::ToggleFocus",
+      "alt-3": "workspace::ToggleRightDock",
       "cmd-3": "workspace::ToggleRightDock",
       "cmd-4": null, // Run Panel (bottom dock)
       "cmd-5": "debug_panel::ToggleFocus",
@@ -135,13 +153,13 @@
       "cmd-7": "outline_panel::ToggleFocus",
       "cmd-8": null, // Services (bottom dock)
       "cmd-9": null, // Git History (bottom dock)
+      "alt-0": "git_panel::ToggleFocus",
       "cmd-0": "git_panel::ToggleFocus",
     },
   },
   {
     "context": "Workspace || Editor",
     "bindings": {
-      "cmd-2": "terminal_panel::Toggle",
       "cmd-shift-k": "git::Push",
     },
   },
@@ -170,6 +188,7 @@
     "context": "Terminal",
     "bindings": {
       "cmd-t": "workspace::NewTerminal",
+      "alt-2": "workspace::CloseActiveDock",
       "cmd-2": "workspace::CloseActiveDock",
       "cmd-up": "terminal::ScrollLineUp",
       "cmd-down": "terminal::ScrollLineDown",
@@ -179,11 +198,11 @@
   },
   {
     "context": "GitPanel",
-    "bindings": { "cmd-0": "workspace::CloseActiveDock" },
+    "bindings": { "alt-0": "workspace::CloseActiveDock", "cmd-0": "workspace::CloseActiveDock" },
   },
   {
     "context": "ProjectPanel",
-    "bindings": { "cmd-1": "workspace::CloseActiveDock" },
+    "bindings": { "alt-1": "workspace::CloseActiveDock", "cmd-1": "workspace::CloseActiveDock" },
   },
   {
     "context": "DebugPanel",
